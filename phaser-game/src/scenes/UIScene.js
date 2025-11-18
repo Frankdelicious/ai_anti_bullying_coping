@@ -59,10 +59,9 @@ export default class UIScene extends Phaser.Scene {
       console.log('Status bar elements:', {
         statusBar: !!this.statusBar,
         empathyLabel: !!this.empathyLabel,
-        empathyBar: !!this.empathyBar,
-        empathyValue: !!this.empathyValue,
+        goldBar: !!this.goldBar,
+        goldBarValue: !!this.goldBarValue,
         mentalHealthTitle: !!this.mentalHealthTitle,
-        mentalHealthHeart: !!this.mentalHealthHeart,
         mentalHealthBar: !!this.mentalHealthBar,
         mentalHealthValue: !!this.mentalHealthValue
       })
@@ -124,25 +123,20 @@ export default class UIScene extends Phaser.Scene {
           this.empathyLabel.setDepth(30001)
           console.log('✅ Empathy label forced visible')
         }
-        if (this.empathyBar) {
-          this.empathyBar.setVisible(true)
-          this.empathyBar.setDepth(30002)
-          console.log('✅ Empathy bar forced visible')
+        if (this.goldBar) {
+          this.goldBar.setVisible(true)
+          this.goldBar.setDepth(30002)
+          console.log('✅ Gold bar forced visible')
         }
-        if (this.empathyValue) {
-          this.empathyValue.setVisible(true)
-          this.empathyValue.setDepth(30003)
-          console.log('✅ Empathy value forced visible')
+        if (this.goldBarValue) {
+          this.goldBarValue.setVisible(true)
+          this.goldBarValue.setDepth(30003)
+          console.log('✅ Gold bar value forced visible')
         }
         if (this.mentalHealthTitle) {
           this.mentalHealthTitle.setVisible(true)
           this.mentalHealthTitle.setDepth(30001)
           console.log('✅ Mental health title forced visible')
-        }
-        if (this.mentalHealthHeart) {
-          this.mentalHealthHeart.setVisible(true)
-          this.mentalHealthHeart.setDepth(30002)
-          console.log('✅ Mental health heart forced visible')
         }
         if (this.mentalHealthBar) {
           this.mentalHealthBar.setVisible(true)
@@ -313,53 +307,45 @@ export default class UIScene extends Phaser.Scene {
     this.empathyLabel.setActive(true)
     // 移除ignore，确保可见
     
-    // Empathy血条背景
-    this.empathyBarBg = this.add.rectangle(120, 15, 200, 20, 0x333333)
-    this.empathyBarBg.setAlpha(0.8)
-    this.empathyBarBg.setOrigin(0, 0.5)
-    this.empathyBarBg.setDepth(30001)
-    this.empathyBarBg.setScrollFactor(0)
-    this.empathyBarBg.setVisible(true)
-    this.empathyBarBg.setActive(true)
+    // 新的金黄色 bar（替换原来的 Empathy bar）
+    this.goldBarBg = this.add.rectangle(120, 15, 200, 20, 0x333333)
+    this.goldBarBg.setAlpha(0.8)
+    this.goldBarBg.setOrigin(0, 0.5)
+    this.goldBarBg.setDepth(30001)
+    this.goldBarBg.setScrollFactor(0)
+    this.goldBarBg.setVisible(true)
+    this.goldBarBg.setActive(true)
     
-    // Empathy血条（绿色）
-    this.empathyBar = this.add.rectangle(120, 15, 180, 16, 0x4CAF50)
-    this.empathyBar.setOrigin(0, 0.5)
-    this.empathyBar.setDepth(30002)
-    this.empathyBar.setScrollFactor(0)
-    this.empathyBar.setVisible(true)
-    this.empathyBar.setActive(true)
+    // 金黄色 bar（金黄色）
+    this.goldBar = this.add.rectangle(120, 15, 180, 16, 0xFFD700)
+    this.goldBar.setOrigin(0, 0.5)
+    this.goldBar.setDepth(30002)
+    this.goldBar.setScrollFactor(0)
+    this.goldBar.setVisible(true)
+    this.goldBar.setActive(true)
     
-    // Empathy数值文本
-    this.empathyValue = this.add.text(330, 15, '100/100', {
+    // 金黄色 bar 数值文本
+    this.goldBarValue = this.add.text(330, 15, '100/100', {
       font: 'bold 12px Arial',
       fill: '#FFFFFF'
     })
-    this.empathyValue.setOrigin(0, 0.5)
-    this.empathyValue.setDepth(30003)
-    this.empathyValue.setScrollFactor(0)
-    this.empathyValue.setVisible(true)
-    this.empathyValue.setActive(true)
+    this.goldBarValue.setOrigin(0, 0.5)
+    this.goldBarValue.setDepth(30003)
+    this.goldBarValue.setScrollFactor(0)
+    this.goldBarValue.setVisible(true)
+    this.goldBarValue.setActive(true)
     
     // 像素风格健康条
     // Health 标题
-    this.mentalHealthTitle = this.add.text(550, 5, 'Health', {
+    this.mentalHealthTitle = this.add.text(550, 15, 'Health', {
       font: 'bold 12px Arial',
       fill: '#FFFFFF'
     })
-    this.mentalHealthTitle.setOrigin(0.5, 0.5)
+    this.mentalHealthTitle.setOrigin(0, 0.5)
     this.mentalHealthTitle.setDepth(30001)
     this.mentalHealthTitle.setScrollFactor(0)
     this.mentalHealthTitle.setVisible(true)
     this.mentalHealthTitle.setActive(true)
-    
-    // 心形图标
-    this.mentalHealthHeart = this.add.image(550, 15, 'pixel_heart')
-    this.mentalHealthHeart.setOrigin(0.5, 0.5)
-    this.mentalHealthHeart.setDepth(30002)
-    this.mentalHealthHeart.setScrollFactor(0)
-    this.mentalHealthHeart.setVisible(true)
-    this.mentalHealthHeart.setActive(true)
     
     // 健康条背景（像素风格，带边框和浅紫色未填充部分）
     this.mentalHealthBarBg = this.add.graphics()
@@ -368,15 +354,15 @@ export default class UIScene extends Phaser.Scene {
     this.mentalHealthBarBg.setVisible(true)
     this.mentalHealthBarBg.setActive(true)
     
-    // 健康条填充部分（绿色，动态绘制）
+    // 健康条填充部分（暗绿色，动态绘制）
     this.mentalHealthBar = this.add.graphics()
     this.mentalHealthBar.setDepth(30002)
     this.mentalHealthBar.setScrollFactor(0)
     this.mentalHealthBar.setVisible(true)
     this.mentalHealthBar.setActive(true)
     
-    // 健康条位置
-    this.mentalHealthBarX = 570
+    // 健康条位置（紧跟在 Health 标题后面）
+    this.mentalHealthBarX = 600
     this.mentalHealthBarY = 15
     this.mentalHealthBarWidth = 200
     this.mentalHealthBarHeight = 20
@@ -384,8 +370,8 @@ export default class UIScene extends Phaser.Scene {
     // 绘制健康条背景（深灰色边框 + 浅紫色未填充部分）
     this.drawHealthBarBackground()
     
-    // 心理健康数值文本
-    this.mentalHealthValue = this.add.text(780, 15, '100/100', {
+    // 心理健康数值文本（位置调整，因为 health bar 位置变了）
+    this.mentalHealthValue = this.add.text(810, 15, '100/100', {
       font: 'bold 12px Arial',
       fill: '#FFFFFF'
     })
@@ -471,25 +457,21 @@ export default class UIScene extends Phaser.Scene {
         this.empathyLabel.setVisible(true)
         this.empathyLabel.setDepth(30001)
       }
-      if (this.empathyBarBg) {
-        this.empathyBarBg.setVisible(true)
-        this.empathyBarBg.setDepth(30001)
+      if (this.goldBarBg) {
+        this.goldBarBg.setVisible(true)
+        this.goldBarBg.setDepth(30001)
       }
-      if (this.empathyBar) {
-        this.empathyBar.setVisible(true)
-        this.empathyBar.setDepth(30002)
+      if (this.goldBar) {
+        this.goldBar.setVisible(true)
+        this.goldBar.setDepth(30002)
       }
-      if (this.empathyValue) {
-        this.empathyValue.setVisible(true)
-        this.empathyValue.setDepth(30003)
+      if (this.goldBarValue) {
+        this.goldBarValue.setVisible(true)
+        this.goldBarValue.setDepth(30003)
       }
       if (this.mentalHealthTitle) {
         this.mentalHealthTitle.setVisible(true)
         this.mentalHealthTitle.setDepth(30001)
-      }
-      if (this.mentalHealthHeart) {
-        this.mentalHealthHeart.setVisible(true)
-        this.mentalHealthHeart.setDepth(30002)
       }
       if (this.mentalHealthBarBg) {
         this.mentalHealthBarBg.setVisible(true)
@@ -517,14 +499,14 @@ export default class UIScene extends Phaser.Scene {
         mentalHealth: finalMentalHealth,
         moralJudgement: finalMoralJudgement,
         statusBarVisible: this.statusBar?.visible,
-        empathyBarVisible: this.empathyBar?.visible,
+        goldBarVisible: this.goldBar?.visible,
         mentalHealthBarVisible: this.mentalHealthBar?.visible
       })
     })
     
     console.log('✅✅✅ createStatusBar completed successfully!', {
       statusBar: !!this.statusBar,
-      empathyBar: !!this.empathyBar,
+      goldBar: !!this.goldBar,
       mentalHealthBar: !!this.mentalHealthBar
     })
     
@@ -537,8 +519,8 @@ export default class UIScene extends Phaser.Scene {
   }
 
   updateEmpathy(value) {
-    if (!this.empathyBar || !this.empathyValue) {
-      console.warn('Empathy bar elements not found')
+    if (!this.goldBar || !this.goldBarValue) {
+      console.warn('Gold bar elements not found')
       return
     }
     
@@ -547,32 +529,33 @@ export default class UIScene extends Phaser.Scene {
     const percentage = clampedValue / maxValue
     const barWidth = 200 * percentage
     
-    // 更新血条宽度（平滑过渡）
+    // 更新金黄色 bar 宽度（平滑过渡）
     this.tweens.add({
-      targets: this.empathyBar,
+      targets: this.goldBar,
       width: barWidth,
       duration: 300,
       ease: 'Power2'
     })
     
     // 更新数值文本
-    this.empathyValue.setText(`${Math.round(clampedValue)}/${maxValue}`)
+    this.goldBarValue.setText(`${Math.round(clampedValue)}/${maxValue}`)
     
-    // 根据血量改变颜色（绿色->黄色->红色）
+    // 保持金黄色（根据值可以调整深浅）
     if (clampedValue >= 70) {
-      this.empathyBar.setFillStyle(0x4CAF50, 1) // 绿色
+      this.goldBar.setFillStyle(0xFFD700, 1) // 金黄色
     } else if (clampedValue >= 40) {
-      this.empathyBar.setFillStyle(0xFFC107, 1) // 黄色
+      this.goldBar.setFillStyle(0xFFA500, 1) // 橙金色
     } else {
-      this.empathyBar.setFillStyle(0xF44336, 1) // 红色
+      this.goldBar.setFillStyle(0xFF8C00, 1) // 深橙金色
     }
     
     // 保存到gameState
     if (window.gameState) {
       window.gameState.empathyScore = clampedValue
+      window.gameState.empathy = clampedValue
     }
     
-    console.log('Empathy updated:', clampedValue)
+    console.log('Empathy (Gold bar) updated:', clampedValue)
   }
 
   /**
@@ -623,19 +606,19 @@ export default class UIScene extends Phaser.Scene {
     // 清除之前的绘制
     this.mentalHealthBar.clear()
     
-    // 绘制绿色填充部分（像素风格）
-    if (fillWidth > 0) {
-      this.mentalHealthBar.fillStyle(0x00FF00, 1) // 绿色
-      // 像素风格填充（确保对齐到像素网格）
-      this.mentalHealthBar.fillRect(x, y - h/2, fillWidth, h)
-      
-      // 添加像素风格的内部边框（深绿色）
-      this.mentalHealthBar.fillStyle(0x00CC00, 1)
-      // 右侧边缘（与浅紫色未填充部分的交界处）
-      if (fillWidth < this.mentalHealthBarWidth - 4) {
-        this.mentalHealthBar.fillRect(x + fillWidth - 1, y - h/2, 1, h)
+      // 绘制暗绿色填充部分（像素风格）
+      if (fillWidth > 0) {
+        this.mentalHealthBar.fillStyle(0x2E7D32, 1) // 暗绿色
+        // 像素风格填充（确保对齐到像素网格）
+        this.mentalHealthBar.fillRect(x, y - h/2, fillWidth, h)
+        
+        // 添加像素风格的内部边框（更深的绿色）
+        this.mentalHealthBar.fillStyle(0x1B5E20, 1)
+        // 右侧边缘（与浅紫色未填充部分的交界处）
+        if (fillWidth < this.mentalHealthBarWidth - 4) {
+          this.mentalHealthBar.fillRect(x + fillWidth - 1, y - h/2, 1, h)
+        }
       }
-    }
     
     // 更新数值文本
     this.mentalHealthValue.setText(`${Math.round(clampedValue)}/${maxValue}`)
@@ -1504,25 +1487,21 @@ export default class UIScene extends Phaser.Scene {
       this.empathyLabel.setVisible(true)
       this.empathyLabel.setDepth(30001)
     }
-    if (this.empathyBarBg) {
-      this.empathyBarBg.setVisible(true)
-      this.empathyBarBg.setDepth(30001)
+    if (this.goldBarBg) {
+      this.goldBarBg.setVisible(true)
+      this.goldBarBg.setDepth(30001)
     }
-    if (this.empathyBar) {
-      this.empathyBar.setVisible(true)
-      this.empathyBar.setDepth(30002)
+    if (this.goldBar) {
+      this.goldBar.setVisible(true)
+      this.goldBar.setDepth(30002)
     }
-    if (this.empathyValue) {
-      this.empathyValue.setVisible(true)
-      this.empathyValue.setDepth(30003)
+    if (this.goldBarValue) {
+      this.goldBarValue.setVisible(true)
+      this.goldBarValue.setDepth(30003)
     }
     if (this.mentalHealthTitle) {
       this.mentalHealthTitle.setVisible(true)
       this.mentalHealthTitle.setDepth(30001)
-    }
-    if (this.mentalHealthHeart) {
-      this.mentalHealthHeart.setVisible(true)
-      this.mentalHealthHeart.setDepth(30002)
     }
     if (this.mentalHealthBarBg) {
       this.mentalHealthBarBg.setVisible(true)
