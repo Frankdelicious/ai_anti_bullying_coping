@@ -4,18 +4,12 @@
   "description": "An AI-powered interactive game to help children cope with bullying situations",
   "main": "index.js",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "cd phaser-game && npm run dev",
+    "build": "cd phaser-game && npm install && npm run build",
+    "preview": "cd phaser-game && npm run preview",
+    "install": "cd phaser-game && npm install"
   },
-  "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "openai": "^4.20.0"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^4.2.0",
-    "vite": "^5.0.0"
-  }
+  "dependencies": {},
+  "devDependencies": {}
 }
 
