@@ -61,7 +61,8 @@ export default class UIScene extends Phaser.Scene {
         empathyLabel: !!this.empathyLabel,
         empathyBar: !!this.empathyBar,
         empathyValue: !!this.empathyValue,
-        mentalHealthLabel: !!this.mentalHealthLabel,
+        mentalHealthTitle: !!this.mentalHealthTitle,
+        mentalHealthHeart: !!this.mentalHealthHeart,
         mentalHealthBar: !!this.mentalHealthBar,
         mentalHealthValue: !!this.mentalHealthValue
       })
@@ -133,10 +134,15 @@ export default class UIScene extends Phaser.Scene {
           this.empathyValue.setDepth(30003)
           console.log('✅ Empathy value forced visible')
         }
-        if (this.mentalHealthLabel) {
-          this.mentalHealthLabel.setVisible(true)
-          this.mentalHealthLabel.setDepth(30001)
-          console.log('✅ Mental health label forced visible')
+        if (this.mentalHealthTitle) {
+          this.mentalHealthTitle.setVisible(true)
+          this.mentalHealthTitle.setDepth(30001)
+          console.log('✅ Mental health title forced visible')
+        }
+        if (this.mentalHealthHeart) {
+          this.mentalHealthHeart.setVisible(true)
+          this.mentalHealthHeart.setDepth(30002)
+          console.log('✅ Mental health heart forced visible')
         }
         if (this.mentalHealthBar) {
           this.mentalHealthBar.setVisible(true)
@@ -167,6 +173,92 @@ export default class UIScene extends Phaser.Scene {
     }
   }
 
+  /**
+   * 创建像素风格的心形图标纹理
+   */
+  createPixelHeartTexture() {
+    if (this.textures.exists('pixel_heart')) {
+      return // 纹理已存在
+    }
+    
+    const g = this.add.graphics()
+    const size = 16 // 心形大小
+    
+    // 深灰色边框
+    g.fillStyle(0x333333, 1)
+    // 绘制心形边框（像素风格）
+    // 心形顶部两个圆
+    g.fillRect(2, 0, 3, 2)
+    g.fillRect(11, 0, 3, 2)
+    g.fillRect(1, 2, 5, 2)
+    g.fillRect(10, 2, 5, 2)
+    g.fillRect(0, 4, 7, 2)
+    g.fillRect(9, 4, 7, 2)
+    // 心形底部
+    g.fillRect(1, 6, 14, 2)
+    g.fillRect(2, 8, 12, 2)
+    g.fillRect(3, 10, 10, 2)
+    g.fillRect(4, 12, 8, 2)
+    g.fillRect(5, 14, 6, 1)
+    
+    // 红色心形主体
+    g.fillStyle(0xFF0000, 1)
+    g.fillRect(3, 2, 3, 2)
+    g.fillRect(10, 2, 3, 2)
+    g.fillRect(2, 4, 5, 2)
+    g.fillRect(9, 4, 5, 2)
+    g.fillRect(1, 6, 6, 2)
+    g.fillRect(9, 6, 6, 2)
+    g.fillRect(2, 8, 5, 2)
+    g.fillRect(9, 8, 5, 2)
+    g.fillRect(3, 10, 4, 2)
+    g.fillRect(9, 10, 4, 2)
+    g.fillRect(4, 12, 3, 2)
+    g.fillRect(9, 12, 3, 2)
+    g.fillRect(5, 14, 2, 1)
+    g.fillRect(9, 14, 2, 1)
+    
+    // 浅红色高光
+    g.fillStyle(0xFF6666, 1)
+    g.fillRect(4, 3, 1, 1)
+    g.fillRect(11, 3, 1, 1)
+    g.fillRect(3, 5, 1, 1)
+    g.fillRect(12, 5, 1, 1)
+    
+    // 白色反光点
+    g.fillStyle(0xFFFFFF, 1)
+    g.fillRect(5, 4, 1, 1)
+    
+    g.generateTexture('pixel_heart', size, size)
+    g.destroy()
+  }
+
+  /**
+   * 创建像素风格的健康条纹理
+   */
+  createPixelHealthBarTexture(barWidth = 200, barHeight = 20) {
+    const textureKey = `pixel_health_bar_${barWidth}_${barHeight}`
+    if (this.textures.exists(textureKey)) {
+      return textureKey
+    }
+    
+    const g = this.add.graphics()
+    
+    // 深灰色边框
+    g.fillStyle(0x333333, 1)
+    g.fillRect(0, 0, barWidth, barHeight)
+    
+    // 浅紫色背景（未填充部分）
+    g.fillStyle(0xDDA0DD, 1)
+    g.fillRect(2, 2, barWidth - 4, barHeight - 4)
+    
+    // 生成基础纹理（绿色部分会在更新时动态绘制）
+    g.generateTexture(textureKey, barWidth, barHeight)
+    g.destroy()
+    
+    return textureKey
+  }
+
   createStatusBar(width, height) {
     console.log('🔵🔵🔵 createStatusBar() CALLED with:', width, height)
     console.log('Creating status bar...', width, height)
@@ -175,6 +267,10 @@ export default class UIScene extends Phaser.Scene {
       // 确保width和height有效
       if (!width || width === 0) width = 800
       if (!height || height === 0) height = 750
+      
+      // 创建像素风格纹理
+      this.createPixelHeartTexture()
+      this.createPixelHealthBarTexture(200, 20)
     
     // 状态栏（最上方，不挡住场景）
     // Y位置从顶部开始，确保完全可见
@@ -245,33 +341,48 @@ export default class UIScene extends Phaser.Scene {
     this.empathyValue.setVisible(true)
     this.empathyValue.setActive(true)
     
-    // 心理健康血条
-    this.mentalHealthLabel = this.add.text(450, 15, '🧠 Mental Health:', {
-      font: 'bold 14px Arial',
-      fill: '#9370DB'
+    // 像素风格健康条
+    // Health 标题
+    this.mentalHealthTitle = this.add.text(550, 5, 'Health', {
+      font: 'bold 12px Arial',
+      fill: '#FFFFFF'
     })
-    this.mentalHealthLabel.setOrigin(0, 0.5)
-    this.mentalHealthLabel.setDepth(30001)
-    this.mentalHealthLabel.setScrollFactor(0)
-    this.mentalHealthLabel.setVisible(true)
-    this.mentalHealthLabel.setActive(true)
+    this.mentalHealthTitle.setOrigin(0.5, 0.5)
+    this.mentalHealthTitle.setDepth(30001)
+    this.mentalHealthTitle.setScrollFactor(0)
+    this.mentalHealthTitle.setVisible(true)
+    this.mentalHealthTitle.setActive(true)
     
-    // 心理健康血条背景
-    this.mentalHealthBarBg = this.add.rectangle(570, 15, 200, 20, 0x333333)
-    this.mentalHealthBarBg.setAlpha(0.8)
-    this.mentalHealthBarBg.setOrigin(0, 0.5)
+    // 心形图标
+    this.mentalHealthHeart = this.add.image(550, 15, 'pixel_heart')
+    this.mentalHealthHeart.setOrigin(0.5, 0.5)
+    this.mentalHealthHeart.setDepth(30002)
+    this.mentalHealthHeart.setScrollFactor(0)
+    this.mentalHealthHeart.setVisible(true)
+    this.mentalHealthHeart.setActive(true)
+    
+    // 健康条背景（像素风格，带边框和浅紫色未填充部分）
+    this.mentalHealthBarBg = this.add.graphics()
     this.mentalHealthBarBg.setDepth(30001)
     this.mentalHealthBarBg.setScrollFactor(0)
     this.mentalHealthBarBg.setVisible(true)
     this.mentalHealthBarBg.setActive(true)
     
-    // 心理健康血条（紫色）
-    this.mentalHealthBar = this.add.rectangle(570, 15, 180, 16, 0x9370DB)
-    this.mentalHealthBar.setOrigin(0, 0.5)
+    // 健康条填充部分（绿色，动态绘制）
+    this.mentalHealthBar = this.add.graphics()
     this.mentalHealthBar.setDepth(30002)
     this.mentalHealthBar.setScrollFactor(0)
     this.mentalHealthBar.setVisible(true)
     this.mentalHealthBar.setActive(true)
+    
+    // 健康条位置
+    this.mentalHealthBarX = 570
+    this.mentalHealthBarY = 15
+    this.mentalHealthBarWidth = 200
+    this.mentalHealthBarHeight = 20
+    
+    // 绘制健康条背景（深灰色边框 + 浅紫色未填充部分）
+    this.drawHealthBarBackground()
     
     // 心理健康数值文本
     this.mentalHealthValue = this.add.text(780, 15, '100/100', {
@@ -343,6 +454,9 @@ export default class UIScene extends Phaser.Scene {
       const finalMentalHealth = Math.max(0, Math.min(100, mentalHealth))
       const finalMoralJudgement = Math.max(0, moralJudgement) // moral judgement可以是任意正数，不设上限
       
+      // 绘制健康条背景
+      this.drawHealthBarBackground()
+      
       this.updateEmpathy(finalEmpathy)
       this.updateMentalHealth(finalMentalHealth)
       this.updateMoralJudgement(finalMoralJudgement)
@@ -369,9 +483,13 @@ export default class UIScene extends Phaser.Scene {
         this.empathyValue.setVisible(true)
         this.empathyValue.setDepth(30003)
       }
-      if (this.mentalHealthLabel) {
-        this.mentalHealthLabel.setVisible(true)
-        this.mentalHealthLabel.setDepth(30001)
+      if (this.mentalHealthTitle) {
+        this.mentalHealthTitle.setVisible(true)
+        this.mentalHealthTitle.setDepth(30001)
+      }
+      if (this.mentalHealthHeart) {
+        this.mentalHealthHeart.setVisible(true)
+        this.mentalHealthHeart.setDepth(30002)
       }
       if (this.mentalHealthBarBg) {
         this.mentalHealthBarBg.setVisible(true)
@@ -457,6 +575,35 @@ export default class UIScene extends Phaser.Scene {
     console.log('Empathy updated:', clampedValue)
   }
 
+  /**
+   * 绘制健康条背景（深灰色边框 + 浅紫色未填充部分）
+   */
+  drawHealthBarBackground() {
+    if (!this.mentalHealthBarBg) return
+    
+    const x = this.mentalHealthBarX
+    const y = this.mentalHealthBarY
+    const w = this.mentalHealthBarWidth
+    const h = this.mentalHealthBarHeight
+    
+    this.mentalHealthBarBg.clear()
+    
+    // 深灰色边框（像素风格，2像素宽）
+    this.mentalHealthBarBg.fillStyle(0x333333, 1)
+    // 顶部边框
+    this.mentalHealthBarBg.fillRect(x, y - h/2, w, 2)
+    // 底部边框
+    this.mentalHealthBarBg.fillRect(x, y + h/2 - 2, w, 2)
+    // 左侧边框
+    this.mentalHealthBarBg.fillRect(x, y - h/2, 2, h)
+    // 右侧边框
+    this.mentalHealthBarBg.fillRect(x + w - 2, y - h/2, 2, h)
+    
+    // 浅紫色未填充部分（内部）
+    this.mentalHealthBarBg.fillStyle(0xDDA0DD, 1)
+    this.mentalHealthBarBg.fillRect(x + 2, y - h/2 + 2, w - 4, h - 4)
+  }
+
   updateMentalHealth(value) {
     if (!this.mentalHealthBar || !this.mentalHealthValue) {
       console.warn('Mental health bar elements not found')
@@ -466,27 +613,32 @@ export default class UIScene extends Phaser.Scene {
     const maxValue = 100
     const clampedValue = Math.max(0, Math.min(100, value))
     const percentage = clampedValue / maxValue
-    const barWidth = 200 * percentage
     
-    // 更新血条宽度（平滑过渡）
-    this.tweens.add({
-      targets: this.mentalHealthBar,
-      width: barWidth,
-      duration: 300,
-      ease: 'Power2'
-    })
+    // 计算填充宽度（像素风格，需要对齐到像素网格）
+    const fillWidth = Math.floor((this.mentalHealthBarWidth - 4) * percentage)
+    const x = this.mentalHealthBarX + 2
+    const y = this.mentalHealthBarY
+    const h = this.mentalHealthBarHeight - 4
+    
+    // 清除之前的绘制
+    this.mentalHealthBar.clear()
+    
+    // 绘制绿色填充部分（像素风格）
+    if (fillWidth > 0) {
+      this.mentalHealthBar.fillStyle(0x00FF00, 1) // 绿色
+      // 像素风格填充（确保对齐到像素网格）
+      this.mentalHealthBar.fillRect(x, y - h/2, fillWidth, h)
+      
+      // 添加像素风格的内部边框（深绿色）
+      this.mentalHealthBar.fillStyle(0x00CC00, 1)
+      // 右侧边缘（与浅紫色未填充部分的交界处）
+      if (fillWidth < this.mentalHealthBarWidth - 4) {
+        this.mentalHealthBar.fillRect(x + fillWidth - 1, y - h/2, 1, h)
+      }
+    }
     
     // 更新数值文本
     this.mentalHealthValue.setText(`${Math.round(clampedValue)}/${maxValue}`)
-    
-    // 根据血量改变颜色（紫色->蓝紫色->深红）
-    if (clampedValue >= 70) {
-      this.mentalHealthBar.setFillStyle(0x9370DB, 1) // 紫色
-    } else if (clampedValue >= 40) {
-      this.mentalHealthBar.setFillStyle(0x9B59B6, 1) // 蓝紫色
-    } else {
-      this.mentalHealthBar.setFillStyle(0x8B0000, 1) // 深红色
-    }
     
     // 保存到gameState
     if (window.gameState) {
@@ -1364,9 +1516,13 @@ export default class UIScene extends Phaser.Scene {
       this.empathyValue.setVisible(true)
       this.empathyValue.setDepth(30003)
     }
-    if (this.mentalHealthLabel) {
-      this.mentalHealthLabel.setVisible(true)
-      this.mentalHealthLabel.setDepth(30001)
+    if (this.mentalHealthTitle) {
+      this.mentalHealthTitle.setVisible(true)
+      this.mentalHealthTitle.setDepth(30001)
+    }
+    if (this.mentalHealthHeart) {
+      this.mentalHealthHeart.setVisible(true)
+      this.mentalHealthHeart.setDepth(30002)
     }
     if (this.mentalHealthBarBg) {
       this.mentalHealthBarBg.setVisible(true)
@@ -1930,7 +2086,7 @@ export default class UIScene extends Phaser.Scene {
     this.endingTitle.setText(endingInfo.title).setVisible(true)
     this.endingText.setText(endingInfo.text).setVisible(true)
     this.endingScores.setText(
-      `💛 Empathy: ${endingInfo.empathyScore} | 🧠 Mental Health: ${endingInfo.mentalHealthScore}`
+      `💛 Empathy: ${endingInfo.empathyScore} | Health: ${endingInfo.mentalHealthScore}`
     ).setVisible(true)
     this.endingContinue.setVisible(true)
     

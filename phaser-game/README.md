@@ -1,4 +1,4 @@
-# 🎮 Middle School Chronicles - Phaser 3 Edition
+# 🎮 Zero Room For Hurt - Phaser 3 Edition
 
 一个专业的、像素风格的反霸凌教育游戏，使用 Phaser 3 游戏引擎构建。
 

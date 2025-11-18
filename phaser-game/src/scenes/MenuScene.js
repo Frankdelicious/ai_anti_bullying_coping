@@ -29,7 +29,7 @@ export default class MenuScene extends Phaser.Scene {
       console.log('Background rectangle created at:', bg.x, bg.y, 'size:', bg.width, bg.height, 'visible:', bg.visible)
       
       // 标题 - 使用更大的字体确保可见，添加黑色描边提高对比度
-      const title = this.add.text(width / 2, 80, 'Middle School Chronicles', {
+      const title = this.add.text(width / 2, 80, 'Zero Room For Hurt', {
         font: 'bold 36px Arial',
         fill: '#ffffff',
         align: 'center',

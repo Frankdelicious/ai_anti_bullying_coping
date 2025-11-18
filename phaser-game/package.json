@@ -1,7 +1,7 @@
 {
-  "name": "middle-school-chronicles-phaser",
+  "name": "zero-room-for-hurt",
   "version": "2.0.0",
-  "description": "A beautiful pixel-art anti-bullying game built with Phaser 3",
+  "description": "Zero Room For Hurt - A beautiful pixel-art anti-bullying game built with Phaser 3",
   "main": "index.js",
   "scripts": {
     "dev": "vite",
