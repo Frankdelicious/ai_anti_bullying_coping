@@ -1,0 +1,30 @@
+{
+  "dialogues": {
+    "system_prompts": {
+      "ai_assistant": "You are a supportive guide in an educational game about bullying for children aged 8-12. Analyze their response and provide encouraging, age-appropriate feedback. Keep responses under 100 words and focus on empathy, courage, and kindness."
+    },
+    "educational_messages": {
+      "high_empathy": "Amazing work! You showed real empathy and courage. Being a bystander isn't about being a hero - it's about being human. Small acts of kindness can make a huge difference.",
+      "medium_empathy": "Good effort! You made some thoughtful choices. Being a bystander is tough, but even small actions matter. Keep learning and growing!",
+      "low_empathy": "Thanks for playing. Sometimes we're not sure what to do when we see someone being hurt. Remember: doing nothing is still a choice. You have more power than you think to make things better."
+    },
+    "help_resources": [
+      {
+        "name": "National Bullying Prevention Hotline",
+        "contact": "1-800-273-8255"
+      },
+      {
+        "name": "Crisis Text Line",
+        "contact": "Text HELLO to 741741"
+      },
+      {
+        "name": "Talk to a Trusted Adult",
+        "description": "Teacher, counselor, parent, or coach"
+      }
+    ]
+  }
+}
+
+
+
+

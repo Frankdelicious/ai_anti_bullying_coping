@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "bgm": [
+    {
+      "id": "bgm_school_day",
+      "file": "bgm_school_day.mp3",
+      "loop": true,
+      "volume": 0.35,
+      "notes": "light upbeat, chiptune or marimba"
+    },
+    {
+      "id": "bgm_quiet_reflect",
+      "file": "bgm_quiet_reflect.mp3",
+      "loop": true,
+      "volume": 0.3,
+      "notes": "soft pad for reflection screens"
+    }
+  ],
+  "sfx": [
+    {
+      "id": "sfx_select_soft",
+      "file": "sfx_select_soft.wav",
+      "volume": 0.6
+    },
+    {
+      "id": "sfx_note",
+      "file": "sfx_note.wav",
+      "volume": 0.6
+    },
+    {
+      "id": "sfx_error",
+      "file": "sfx_error.wav",
+      "volume": 0.6
+    },
+    {
+      "id": "sfx_ping",
+      "file": "sfx_ping.wav",
+      "volume": 0.6
+    },
+    {
+      "id": "sfx_step",
+      "file": "sfx_step.wav",
+      "volume": 0.6
+    },
+    {
+      "id": "sfx_alert",
+      "file": "sfx_alert.wav",
+      "volume": 0.7
+    },
+    {
+      "id": "sfx_pick",
+      "file": "sfx_pick.wav",
+      "volume": 0.6
+    },
+    {
+      "id": "sfx_relief",
+      "file": "sfx_relief.wav",
+      "volume": 0.6
+    }
+  ],
+  "licensingNotes": "Use CC0 or CC-BY kid-friendly sounds. Keep peaks under -1 dB. Fade in bgm over 0.8s; fade out on scene end."
+}

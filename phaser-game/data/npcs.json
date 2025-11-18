@@ -1,0 +1,44 @@
+{
+  "npcs": [
+    {
+      "id": "stan",
+      "name": "Stan",
+      "role": "player",
+      "personality": "observant, caring, uncertain",
+      "color": "#4A90E2",
+      "description": "The bystander - you"
+    },
+    {
+      "id": "victor",
+      "name": "Victor",
+      "role": "victim",
+      "personality": "nervous",
+      "color": "#9B59B6",
+      "backstory": "Smart and kind student who excels in math",
+      "dialogues": {
+        "classroom_morning": "Hi Stan... I just solved that math problem. I hope Bailey isn't too upset...",
+        "hallway_before": "I'm just trying to get to my next class...",
+        "hallway_after": "Thank you for helping me...",
+        "lunch_alone": "I don't know what to do... This keeps happening."
+      }
+    },
+    {
+      "id": "bailey",
+      "name": "Bailey",
+      "role": "bully",
+      "personality": "angry",
+      "color": "#E74C3C",
+      "backstory": "Struggling with parents' divorce, feels inadequate",
+      "dialogues": {
+        "classroom_morning": "Ugh, I can't believe I got that problem wrong. This is so frustrating!",
+        "hallway_confrontation": "You think you're better than me?!",
+        "after_confrontation": "Whatever. My parents are getting divorced and everything sucks.",
+        "if_empathy_shown": "I... my parents are splitting up and I feel so angry all the time."
+      }
+    }
+  ]
+}
+
+
+
+

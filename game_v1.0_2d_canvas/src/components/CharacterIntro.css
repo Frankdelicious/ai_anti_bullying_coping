@@ -1,0 +1,99 @@
+.character-intro {
+  width: 100%;
+  max-width: 700px;
+  color: white;
+}
+
+.intro-content {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 50px 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.intro-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.intro-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.intro-avatar .avatar-icon {
+  font-size: 4rem;
+}
+
+.intro-name {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.intro-role {
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.intro-story,
+.intro-instructions {
+  margin-bottom: 30px;
+  padding: 25px;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 15px;
+}
+
+.intro-story h3,
+.intro-instructions h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.intro-story p,
+.intro-instructions p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.intro-reminder {
+  font-weight: 500;
+  font-style: italic;
+  color: #666 !important;
+  margin-top: 15px;
+}
+
+.start-story-button {
+  width: 100%;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 18px 40px;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .intro-content {
+    padding: 40px 25px;
+  }
+  
+  .intro-story p,
+  .intro-instructions p {
+    font-size: 1rem;
+  }
+}
+

@@ -1,0 +1,75 @@
+.homepage {
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+  color: white;
+}
+
+.homepage-content {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 60px 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.game-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.game-subtitle {
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+.story-intro {
+  margin: 40px 0;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  opacity: 0.95;
+}
+
+.story-intro p {
+  margin-bottom: 20px;
+}
+
+.story-tagline {
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-top: 30px !important;
+}
+
+.start-button {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 18px 50px;
+  border-radius: 50px;
+  margin-top: 30px;
+  box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+}
+
+.start-button:hover {
+  box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+}
+
+@media (max-width: 768px) {
+  .game-title {
+    font-size: 2.5rem;
+  }
+  
+  .homepage-content {
+    padding: 40px 30px;
+  }
+  
+  .story-intro {
+    font-size: 1rem;
+  }
+}
+

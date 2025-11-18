@@ -1,0 +1,24 @@
+{
+  "name": "middle-school-chronicles-phaser",
+  "version": "2.0.0",
+  "description": "A beautiful pixel-art anti-bullying game built with Phaser 3",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy:vercel": "npm run build && vercel --prod",
+    "deploy:netlify": "npm run build && netlify deploy --prod --dir=dist"
+  },
+  "dependencies": {
+    "phaser": "^3.70.0",
+    "openai": "^4.20.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
+
+
+
+

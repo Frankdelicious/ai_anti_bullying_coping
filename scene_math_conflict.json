@@ -1,0 +1,276 @@
+{
+  "sceneId": "math-class-conflict",
+  "title": "Math Class \u2192 Hallway \u2192 Confrontation",
+  "ageRange": "8-12",
+  "locale": "en-US",
+  "meta": {
+    "version": "1.0",
+    "selAlignment": [
+      "self-awareness",
+      "self-management",
+      "social-awareness",
+      "relationship-skills",
+      "responsible-decision-making"
+    ],
+    "measures": [
+      "Empathy",
+      "Safety"
+    ],
+    "musicCue": "bgm_school_day",
+    "contentNotes": [
+      "verbal bullying",
+      "mild physical intimidation (blocking)"
+    ],
+    "teacherModeHints": [
+      "Pause after Round 1 to ask: What signals told you someone needed help?",
+      "After Round 2: Which of the 5Ds felt safest here and why?",
+      "Reinforce: Asking an adult is helping, not tattling, when safety is at risk."
+    ]
+  },
+  "rounds": [
+    {
+      "roundId": "r1_classroom_intro",
+      "background": "bg_classroom",
+      "narration": "It\u2019s math class. Victor just solved a difficult problem. Bailey didn\u2019t, and looks upset. You, Stan, sit behind them and notice Bailey\u2019s face turn red.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Distract: Whisper a friendly invite to both\u2014'Wanna team up next round?'",
+          "emp": 8,
+          "safe": 3,
+          "aiCue": "supportive_short",
+          "sfx": [
+            "sfx_select_soft"
+          ],
+          "tips": [
+            "In-class distractions should stay respectful and quiet."
+          ]
+        },
+        {
+          "id": "B",
+          "label": "Document: Quietly note behavior to check in later after class.",
+          "emp": 5,
+          "safe": 4,
+          "aiCue": "document_neutral",
+          "sfx": [
+            "sfx_note"
+          ],
+          "tips": [
+            "If unsure, observe patterns and follow up safely."
+          ]
+        },
+        {
+          "id": "C",
+          "label": "Direct (risky): Say loudly, 'Don\u2019t be jealous, Bailey.'",
+          "emp": -6,
+          "safe": -8,
+          "aiCue": "avoid_confront_labeling",
+          "sfx": [
+            "sfx_error"
+          ],
+          "tips": [
+            "Public calling-out can escalate tension. Try 'I' messages or private support."
+          ]
+        },
+        {
+          "id": "D",
+          "label": "Delay: Do nothing now and plan to check on Victor later.",
+          "emp": 1,
+          "safe": 2,
+          "aiCue": "delay_followup",
+          "sfx": [
+            "sfx_neutral"
+          ]
+        }
+      ],
+      "postRound": {
+        "reflectionPrompt": "What signs showed Bailey was upset? What\u2019s a kind way to lower tension in class?",
+        "ragKeys": [
+          "signals_of_bullying",
+          "classroom_deescalation"
+        ]
+      },
+      "next": "r2_hall_lockers"
+    },
+    {
+      "roundId": "r2_hall_lockers",
+      "background": "bg_hallway",
+      "narration": "After class, you\u2019re walking down the hallway when you see Bailey block Victor by the lockers.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Delegate: Get a nearby teacher or older student to come over.",
+          "emp": 6,
+          "safe": 10,
+          "aiCue": "delegate_adult_help",
+          "sfx": [
+            "sfx_step",
+            "sfx_ping"
+          ],
+          "tips": [
+            "When physical blocking happens, calling an adult is often safest."
+          ]
+        },
+        {
+          "id": "B",
+          "label": "Distract: Call Victor\u2014'Hey, we need you in the library\u2014now!'",
+          "emp": 9,
+          "safe": 6,
+          "aiCue": "distract_redirect",
+          "sfx": [
+            "sfx_call"
+          ],
+          "tips": [
+            "Create a reason to move away without shaming anyone."
+          ]
+        },
+        {
+          "id": "C",
+          "label": "Direct (careful): 'I feel worried seeing this. Can we give space?'",
+          "emp": 7,
+          "safe": 0,
+          "aiCue": "i_message_space",
+          "sfx": [
+            "sfx_select_soft"
+          ],
+          "tips": [
+            "Use 'I' messages. If it escalates, switch to Delegate."
+          ]
+        },
+        {
+          "id": "D",
+          "label": "Document: Note time/place and stay nearby without intervening yet.",
+          "emp": 3,
+          "safe": 3,
+          "aiCue": "document_location",
+          "sfx": [
+            "sfx_note"
+          ]
+        }
+      ],
+      "postRound": {
+        "reflectionPrompt": "If you were Victor, which action would feel most helpful? Why?",
+        "ragKeys": [
+          "5D_overview",
+          "when_to_seek_adult"
+        ]
+      },
+      "next": "r3_confrontation"
+    },
+    {
+      "roundId": "r3_confrontation",
+      "background": "bg_hallway_close",
+      "narration": "Confrontation: Bailey says, 'You think you\u2019re better than me!' and knocks Victor\u2019s notebook to the ground. You\u2019re standing nearby. What do you do?",
+      "options": [
+        {
+          "id": "A",
+          "label": "Delegate (urgent): Get an adult now and stay with Victor.",
+          "emp": 8,
+          "safe": 15,
+          "aiCue": "delegate_immediate",
+          "sfx": [
+            "sfx_alert",
+            "sfx_step"
+          ],
+          "tips": [
+            "Physical aggression = involve adults immediately."
+          ]
+        },
+        {
+          "id": "B",
+          "label": "Delay + Support: Help Victor pick up items and move to a safe spot.",
+          "emp": 10,
+          "safe": 7,
+          "aiCue": "support_move_away",
+          "sfx": [
+            "sfx_pick",
+            "sfx_relief"
+          ],
+          "tips": [
+            "Support the target first; safety before lectures."
+          ]
+        },
+        {
+          "id": "C",
+          "label": "Direct (risky): 'Back off, Bailey!' and step in between.",
+          "emp": 5,
+          "safe": -12,
+          "aiCue": "avoid_blocking_body",
+          "sfx": [
+            "sfx_error"
+          ],
+          "tips": [
+            "Do not put your body between people. Prioritize safety."
+          ]
+        },
+        {
+          "id": "D",
+          "label": "Document: Note details, then escort Victor to a staff room.",
+          "emp": 6,
+          "safe": 8,
+          "aiCue": "document_then_delegate",
+          "sfx": [
+            "sfx_note",
+            "sfx_step"
+          ]
+        }
+      ],
+      "postRound": {
+        "reflectionPrompt": "What made this moment higher risk? Which option kept everyone safest?",
+        "ragKeys": [
+          "escalation_signs",
+          "reporting_steps"
+        ]
+      },
+      "endings": [
+        {
+          "grade": "S",
+          "condition": {
+            "EmpathyMin": 75,
+            "SafetyMin": 60
+          },
+          "summary": "You kept people safe and supported Victor. You knew when to involve adults and how to move away."
+        },
+        {
+          "grade": "A",
+          "condition": {
+            "EmpathyMin": 55
+          },
+          "summary": "You showed care and some safe choices. With quicker adult help during aggression, you\u2019ll be even stronger."
+        },
+        {
+          "grade": "B",
+          "condition": {},
+          "summary": "Let\u2019s practice safer options when things escalate. Try Delegate earlier and use I\u2011messages."
+        }
+      ]
+    }
+  ],
+  "llm": {
+    "classificationLabels": [
+      "supportive",
+      "neutral",
+      "aggressive",
+      "seek_help",
+      "document"
+    ],
+    "mapTo5D": {
+      "supportive": "Distract",
+      "seek_help": "Delegate",
+      "document": "Document",
+      "aggressive": "Direct_risky",
+      "neutral": "Delay"
+    },
+    "styleGuard": "Use supportive, age-appropriate, non-judgmental tone. Keep to 1\u20132 short sentences. Avoid labels. Prefer I-messages.",
+    "fewShotIMsg": [
+      {
+        "input": "space_issue",
+        "output": "I feel worried when people get blocked. Can we give some space?"
+      },
+      {
+        "input": "nickname",
+        "output": "I feel odd when we use nicknames. Can we use real names?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+=====================================
+  项目文件结构说明
+=====================================
+
+AI&developchild_Coping/
+│
+├── 📄 文档文件
+│   ├── README.md                    # 完整的项目文档（英文）
+│   ├── QUICKSTART.md                # 快速启动指南（中文）
+│   ├── INSTALL_INSTRUCTIONS.md      # 详细安装说明（中文）
+│   ├── PROJECT_SUMMARY.md           # 项目总结（中文）
+│   ├── ENV_SETUP.txt                # 环境变量配置说明
+│   └── FILE_STRUCTURE.txt           # 本文件 - 文件结构说明
+│
+├── ⚙️ 配置文件
+│   ├── package.json                 # 项目依赖和脚本配置
+│   ├── vite.config.js               # Vite 构建工具配置
+│   ├── index.html                   # HTML 入口文件
+│   ├── .env.example                 # 环境变量示例（需要复制为 .env）
+│   └── .gitignore                   # Git 忽略文件配置
+│
+└── 📁 src/ (源代码目录)
+    │
+    ├── 🎯 主文件
+    │   ├── main.jsx                 # React 应用入口
+    │   ├── App.jsx                  # 主应用组件（路由和状态管理）
+    │   ├── App.css                  # 主应用样式
+    │   └── index.css                # 全局样式和动画
+    │
+    ├── 📦 components/ (React 组件)
+    │   │
+    │   ├── HomePage.jsx             # 首页组件
+    │   ├── HomePage.css             # 首页样式
+    │   │   功能：游戏欢迎页，故事化介绍
+    │   │
+    │   ├── CharacterSelection.jsx   # 角色选择组件
+    │   ├── CharacterSelection.css   # 角色选择样式
+    │   │   功能：展示三个角色供玩家选择
+    │   │
+    │   ├── CharacterIntro.jsx       # 角色介绍组件
+    │   ├── CharacterIntro.css       # 角色介绍样式
+    │   │   功能：展示所选角色的背景故事
+    │   │
+    │   ├── GamePlay.jsx             # 游戏主体组件 ⭐核心
+    │   ├── GamePlay.css             # 游戏主体样式
+    │   │   功能：场景展示、决策选择、AI 交互
+    │   │
+    │   ├── StatusBars.jsx           # 状态条组件
+    │   ├── StatusBars.css           # 状态条样式
+    │   │   功能：显示同情心和心理健康值
+    │   │
+    │   ├── EndingScreen.jsx         # 结局页面组件
+    │   └── EndingScreen.css         # 结局页面样式
+    │       功能：显示最终分数、教育信息、求助资源
+    │
+    ├── 📊 data/ (游戏数据)
+    │   │
+    │   ├── characters.js            # 角色数据配置
+    │   │   包含：Stan, Bailey, Victor 的信息
+    │   │
+    │   └── stanStory.js             # Stan 的完整故事线 ⭐核心
+    │       包含：9个场景、决策点、分支、结局
+    │
+    └── 🤖 services/ (服务)
+        │
+        └── openaiService.js         # OpenAI API 集成 ⭐核心
+            功能：
+            - 分析用户文本输入
+            - 生成 AI 反馈
+            - 生成教育信息
+            - 模拟 AI（无 API 时）
+
+=====================================
+  关键文件说明
+=====================================
+
+🔥 必看文件（按顺序）：
+
+1. INSTALL_INSTRUCTIONS.md
+   → 如何安装和运行游戏
+
+2. QUICKSTART.md
+   → 快速上手指南
+
+3. PROJECT_SUMMARY.md
+   → 了解项目全貌
+
+4. README.md
+   → 完整技术文档
+
+=====================================
+  核心代码文件（如需修改）：
+=====================================
+
+📝 修改故事内容：
+   → src/data/stanStory.js
+
+🎨 修改角色信息：
+   → src/data/characters.js
+
+🤖 调整 AI 行为：
+   → src/services/openaiService.js
+
+💅 修改样式：
+   → src/components/*.css
+
+🎮 修改游戏逻辑：
+   → src/components/GamePlay.jsx
+
+=====================================
+  文件统计
+=====================================
+
+📊 总计：
+   - React 组件：6 个
+   - CSS 样式文件：7 个
+   - 数据配置文件：2 个
+   - 服务文件：1 个
+   - 文档文件：6 个
+   - 配置文件：4 个
+
+📏 代码量：
+   - JavaScript/JSX：约 1500 行
+   - CSS：约 800 行
+   - 数据配置：约 400 行
+   - 总计：约 2700+ 行
+
+=====================================
+  不需要修改的文件
+=====================================
+
+以下文件通常不需要修改：
+   - vite.config.js（除非改变构建配置）
+   - index.html（除非改变页面标题）
+   - main.jsx（除非改变 React 初始化）
+   - .gitignore（已配置好）
+
+=====================================
+  添加新角色的步骤
+=====================================
+
+1. 在 src/data/characters.js 添加角色信息
+2. 创建新故事文件（如 baileyStory.js）
+3. 在 src/components/GamePlay.jsx 添加处理逻辑
+4. 测试新角色的所有场景
+
+=====================================
+  部署准备
+=====================================
+
+构建生产版本：
+   npm run build
+
+生成的文件在：
+   dist/ 文件夹
+
+可以部署到：
+   - Vercel
+   - Netlify
+   - GitHub Pages
+   - 任何静态网站托管服务
+
+=====================================
+
+需要帮助？查看文档文件或联系开发者！
+
+
+
+

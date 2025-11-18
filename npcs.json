@@ -1,0 +1,162 @@
+[
+  {
+    "id": "victor",
+    "displayName": "Victor",
+    "sprite": "victor",
+    "spawn": {
+      "x": 6,
+      "y": 5,
+      "zone": "ClassroomA"
+    },
+    "schedule": [
+      {
+        "time": "08:00-09:00",
+        "zone": "ClassroomA",
+        "x": 6,
+        "y": 5,
+        "state": "studying"
+      },
+      {
+        "time": "09:00-10:00",
+        "zone": "Hallway",
+        "x": 18,
+        "y": 12,
+        "state": "walking"
+      },
+      {
+        "time": "10:00-11:00",
+        "zone": "Cafeteria",
+        "x": 34,
+        "y": 6,
+        "state": "eating"
+      }
+    ],
+    "personality": {
+      "kindness": 0.8,
+      "assertiveness": 0.4,
+      "anxiety": 0.5
+    },
+    "memory": [],
+    "llmProfile": {
+      "role": "victim",
+      "bio": "Quiet, skilled at math, tries to avoid conflict.",
+      "safetyRules": "Avoid escalating; seek adult help when threatened."
+    }
+  },
+  {
+    "id": "bailey",
+    "displayName": "Bailey",
+    "sprite": "bailey",
+    "spawn": {
+      "x": 12,
+      "y": 5,
+      "zone": "ClassroomA"
+    },
+    "schedule": [
+      {
+        "time": "08:00-09:00",
+        "zone": "ClassroomA",
+        "x": 12,
+        "y": 5,
+        "state": "studying"
+      },
+      {
+        "time": "09:00-09:30",
+        "zone": "Hallway",
+        "x": 20,
+        "y": 12,
+        "state": "loiter"
+      },
+      {
+        "time": "09:30-10:00",
+        "zone": "Playground",
+        "x": 8,
+        "y": 22,
+        "state": "wandering"
+      }
+    ],
+    "personality": {
+      "kindness": 0.3,
+      "assertiveness": 0.7,
+      "frustration": 0.6
+    },
+    "memory": [],
+    "llmProfile": {
+      "role": "bully",
+      "bio": "Sometimes lashes out when frustrated in class.",
+      "safetyRules": "Must not threaten or insult; if angry, walk away."
+    }
+  },
+  {
+    "id": "patricia",
+    "displayName": "Patricia",
+    "sprite": "Patricia",
+    "spawn": {
+      "x": 14,
+      "y": 12,
+      "zone": "Hallway"
+    },
+    "schedule": [
+      {
+        "time": "08:30-09:30",
+        "zone": "Hallway",
+        "x": 14,
+        "y": 12,
+        "state": "chatting"
+      },
+      {
+        "time": "09:30-10:30",
+        "zone": "ClassroomA",
+        "x": 10,
+        "y": 6,
+        "state": "studying"
+      }
+    ],
+    "personality": {
+      "kindness": 0.9,
+      "assertiveness": 0.6
+    },
+    "memory": [],
+    "llmProfile": {
+      "role": "friend",
+      "bio": "Supportive friend who suggests safe actions.",
+      "safetyRules": "Encourage delegate/document when risk is high."
+    }
+  },
+  {
+    "id": "teacher",
+    "displayName": "Ms. Lee",
+    "sprite": "teacher",
+    "spawn": {
+      "x": 4,
+      "y": 4,
+      "zone": "ClassroomA"
+    },
+    "schedule": [
+      {
+        "time": "08:00-09:00",
+        "zone": "ClassroomA",
+        "x": 4,
+        "y": 4,
+        "state": "teaching"
+      },
+      {
+        "time": "09:00-11:00",
+        "zone": "Counseling",
+        "x": 34,
+        "y": 20,
+        "state": "paperwork"
+      }
+    ],
+    "personality": {
+      "kindness": 0.8,
+      "assertiveness": 0.8
+    },
+    "memory": [],
+    "llmProfile": {
+      "role": "adult",
+      "bio": "Calm teacher who prioritizes safety.",
+      "safetyRules": "Always de-escalate; escort students to safe places."
+    }
+  }
+]

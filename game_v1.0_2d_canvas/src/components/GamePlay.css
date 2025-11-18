@@ -1,0 +1,200 @@
+.gameplay {
+  width: 100%;
+  max-width: 900px;
+  color: white;
+}
+
+.gameplay-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.scene-container {
+  margin-top: 30px;
+}
+
+.scene-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #333;
+  text-align: center;
+}
+
+.scene-text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  color: #444;
+  background: rgba(0, 0, 0, 0.03);
+  padding: 25px;
+  border-radius: 15px;
+  border-left: 4px solid #667eea;
+}
+
+.feedback-box {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 20px 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.feedback-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.score-change {
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 5px 0;
+}
+
+.score-change.empathy {
+  color: #ffd700;
+}
+
+.score-change.mental-health {
+  color: #98fb98;
+}
+
+.decision-container {
+  margin-top: 30px;
+}
+
+.text-input-container {
+  margin-bottom: 30px;
+}
+
+.input-prompt {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.user-input {
+  width: 100%;
+  padding: 15px;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  resize: vertical;
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 15px;
+}
+
+.user-input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.submit-button {
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 12px 40px;
+  border-radius: 25px;
+  width: 100%;
+}
+
+.submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.or-divider {
+  text-align: center;
+  margin: 25px 0;
+  color: #999;
+  font-weight: 500;
+}
+
+.choose-option-text {
+  text-align: center;
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.option-button {
+  background: white;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 20px 25px;
+  border-radius: 15px;
+  text-align: left;
+  border: 3px solid #ddd;
+  transition: all 0.3s ease;
+}
+
+.option-button:hover {
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.05);
+  transform: translateX(10px);
+}
+
+.continue-button {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 15px 50px;
+  border-radius: 50px;
+  display: block;
+  margin: 30px auto 0;
+}
+
+.ending-indicator {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.ending-text {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #667eea;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 768px) {
+  .gameplay-container {
+    padding: 25px 20px;
+  }
+  
+  .scene-title {
+    font-size: 1.5rem;
+  }
+  
+  .scene-text {
+    font-size: 1rem;
+    padding: 20px;
+  }
+  
+  .option-button {
+    font-size: 1rem;
+    padding: 15px 20px;
+  }
+}
+

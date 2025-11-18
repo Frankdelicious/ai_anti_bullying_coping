@@ -1,0 +1,31 @@
+================================
+  环境变量配置说明
+================================
+
+请按照以下步骤配置 OpenAI API：
+
+1. 在项目根目录创建 .env 文件
+
+2. 添加以下内容到 .env 文件：
+
+VITE_OPENAI_API_KEY=你的OpenAI_API_密钥
+
+3. 如何获取 OpenAI API Key：
+   - 访问：https://platform.openai.com/api-keys
+   - 登录或注册 OpenAI 账号
+   - 点击 "Create new secret key"
+   - 复制生成的密钥（格式：sk-...）
+   - 粘贴到 .env 文件中
+
+4. 保存文件后重启开发服务器
+
+注意：
+- .env 文件不会被提交到 git（已在 .gitignore 中）
+- 不要分享你的 API Key
+- 如果没有 API Key，游戏仍可运行，但会使用模拟 AI 回复
+
+================================
+
+
+
+

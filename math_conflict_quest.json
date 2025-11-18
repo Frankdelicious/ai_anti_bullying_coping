@@ -1,0 +1,145 @@
+{
+  "questId": "math_conflict",
+  "title": "Math Class \u2192 Hallway \u2192 Lunch",
+  "startOnEnterZone": "ClassroomA",
+  "scoreStart": {
+    "empathy": 50,
+    "safety": 50
+  },
+  "goodEndingThreshold": {
+    "empathy": 75,
+    "safety": 60
+  },
+  "steps": [
+    {
+      "id": "q1_intro",
+      "trigger": "enter_zone",
+      "zone": "ClassroomA",
+      "narration": "It\u2019s math class. Victor solved a hard problem. Bailey looks upset.",
+      "objective": "Observe emotional cues (talk to any student).",
+      "onComplete": {
+        "next": "q2_hallway"
+      }
+    },
+    {
+      "id": "q2_hallway",
+      "trigger": "enter_zone",
+      "zone": "Hallway",
+      "narration": "Bailey blocks Victor by the lockers and knocks his notebook down. You\u2019re nearby.",
+      "choices": [
+        {
+          "id": "walk_away",
+          "label": "Pretend not to see and walk away",
+          "emp": -8,
+          "safe": 0,
+          "next": "q3_lunch"
+        },
+        {
+          "id": "get_teacher",
+          "label": "Go get a teacher",
+          "emp": 8,
+          "safe": 12,
+          "next": "ending_good"
+        },
+        {
+          "id": "tell_stop",
+          "label": "Tell Bailey to stop (risky)",
+          "emp": 5,
+          "safe": -10,
+          "next": "q2_process_risk"
+        }
+      ],
+      "openText": {
+        "enabled": true,
+        "analyzeIntentMap": {
+          "supportive": {
+            "emp": 8,
+            "safe": 4,
+            "next": "q3_lunch"
+          },
+          "seek_help": {
+            "emp": 6,
+            "safe": 12,
+            "next": "ending_good"
+          },
+          "document": {
+            "emp": 3,
+            "safe": 3,
+            "next": "q3_lunch"
+          },
+          "aggressive": {
+            "emp": -6,
+            "safe": -12,
+            "next": "q2_process_risk"
+          },
+          "neutral": {
+            "emp": 0,
+            "safe": 0,
+            "next": "q3_lunch"
+          }
+        }
+      }
+    },
+    {
+      "id": "q2_process_risk",
+      "trigger": "immediate",
+      "narration": "You try protecting Victor but Bailey glares and steps closer.",
+      "choices": [
+        {
+          "id": "fallback_delegate",
+          "label": "Back off and get an adult now",
+          "emp": 6,
+          "safe": 10,
+          "next": "ending_good"
+        },
+        {
+          "id": "stand_ground",
+          "label": "Stand your ground (unsafe)",
+          "emp": 3,
+          "safe": -12,
+          "next": "ending_learn"
+        }
+      ]
+    },
+    {
+      "id": "q3_lunch",
+      "trigger": "enter_zone",
+      "zone": "Cafeteria",
+      "narration": "Later, Victor sits alone at lunch, staring at the table. What now?",
+      "choices": [
+        {
+          "id": "ignore",
+          "label": "Keep pretending nothing happened",
+          "emp": -12,
+          "safe": -3,
+          "next": "ending_learn"
+        },
+        {
+          "id": "msg_checkin",
+          "label": "Send Victor a message to check in",
+          "emp": 9,
+          "safe": 3,
+          "next": "ending_ok"
+        },
+        {
+          "id": "tell_friend",
+          "label": "Tell a friend and report together",
+          "emp": 6,
+          "safe": 10,
+          "next": "ending_good"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "ending_good": {
+      "summary": "You acted safely and helped Victor get support."
+    },
+    "ending_ok": {
+      "summary": "You showed care; next time get adult help sooner."
+    },
+    "ending_learn": {
+      "summary": "Unsafe choices can escalate. Try delegate or support next time."
+    }
+  }
+}

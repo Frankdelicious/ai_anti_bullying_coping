@@ -1,0 +1,100 @@
+{
+  "story": {
+    "title": "The Bystander's Choice",
+    "scenes": [
+      {
+        "id": "classroom_intro",
+        "location": "classroom",
+        "time": "morning",
+        "description": "It's math class. Victor just solved a difficult problem that the teacher praised. Bailey didn't get it right, and you notice Bailey's face turn red with frustration.",
+        "next": "hallway_confrontation"
+      },
+      {
+        "id": "hallway_confrontation",
+        "location": "hallway",
+        "time": "after_class",
+        "description": "After class, you're walking down the hallway when you see Bailey block Victor by the lockers. Bailey says, 'You think you're better than me!' and knocks Victor's notebook to the ground.",
+        "type": "decision",
+        "choices": [
+          {
+            "id": "go_get_teacher",
+            "text": "Go get a teacher",
+            "empathyChange": 10,
+            "mentalHealthChange": 5,
+            "next": "teacher_path"
+          },
+          {
+            "id": "tell_bailey_stop",
+            "text": "Tell Bailey to stop",
+            "empathyChange": 15,
+            "mentalHealthChange": -5,
+            "next": "direct_intervention_path"
+          }
+        ]
+      },
+      {
+        "id": "teacher_path",
+        "location": "hallway",
+        "description": "You quickly go to find Ms. Johnson. She follows you back and helps Victor. Bailey walks away.",
+        "next": "lunch_decision"
+      },
+      {
+        "id": "direct_intervention_path",
+        "location": "hallway",
+        "description": "'Hey Bailey, that's not cool,' you say. Bailey looks surprised. Other students stop to watch. Bailey walks off, laughing nervously. Victor whispers, 'Thanks.'",
+        "next": "lunch_decision"
+      },
+      {
+        "id": "lunch_decision",
+        "location": "cafeteria",
+        "time": "lunch",
+        "description": "Later at lunch, you notice Victor sitting alone at a table, staring down.",
+        "type": "decision",
+        "choices": [
+          {
+            "id": "sit_with_victor",
+            "text": "Sit with Victor and ask if they're okay",
+            "empathyChange": 15,
+            "next": "good_ending"
+          },
+          {
+            "id": "find_friends",
+            "text": "Find a group of friends to sit with Victor",
+            "empathyChange": 20,
+            "next": "best_ending"
+          },
+          {
+            "id": "ignore",
+            "text": "Keep pretending nothing happened",
+            "empathyChange": -20,
+            "next": "bad_ending"
+          }
+        ]
+      }
+    ],
+    "endings": {
+      "best_ending": {
+        "title": "Finding Strength Together",
+        "type": "best",
+        "description": "You gather friends and sit with Victor. Victor looks grateful. 'Thanks for being here,' Victor says. You realize that standing together makes everyone feel safer and stronger.",
+        "empathyThreshold": 85
+      },
+      "good_ending": {
+        "title": "A True Friend",
+        "type": "good",
+        "description": "You sit with Victor. 'Thanks for standing up for me. Nobody's ever done that before.' You become good friends. Sometimes one person speaking up can change everything.",
+        "empathyThreshold": 60
+      },
+      "bad_ending": {
+        "title": "The Weight of Silence",
+        "type": "bad",
+        "description": "You walk away again. Days pass. Victor stops coming to school. You feel a heavy weight, wondering if things could have been different.",
+        "empathyThreshold": 0
+      }
+    }
+  }
+}
+
+
+
+
